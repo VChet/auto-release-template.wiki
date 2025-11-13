@@ -1,8 +1,6 @@
-If you're confident your releases are working as expected – you can skip this example.
+Using `draft: true` when creating a GitHub Release ensures that automated publishing workflows run only after the release is manually reviewed and published.
 
-Using `draft: true` when creating a release ensures that automated publishing steps run only after manual approval.
-
-In the [release.yaml](https://github.com/VChet/auto-release-template/blob/master/.github/workflows/release.yaml) add this line:
+To enable this behavior, update the [release.yaml][release-yaml-link] workflow:
 
 ```diff
   - name: Create GitHub Release
@@ -10,3 +8,5 @@ In the [release.yaml](https://github.com/VChet/auto-release-template/blob/master
       ...
 +     draft: true
 ```
+
+[release-yaml-link]: https://github.com/VChet/auto-release-template/blob/master/.github/workflows/release.yaml
