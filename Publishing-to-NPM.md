@@ -1,5 +1,3 @@
-# Publishing to NPM
-
 This template focuses on semantic versioning and GitHub Releases.
 However, publishing to the NPM Registry can be integrated using the [npm-publish GitHub Action][npm-publish-action-link].
 
