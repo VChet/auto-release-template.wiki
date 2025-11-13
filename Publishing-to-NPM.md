@@ -1,16 +1,16 @@
 This template focuses on semantic versioning and GitHub Releases.
 However, publishing to the NPM Registry can be integrated using the [npm-publish GitHub Action][npm-publish-action-link].
 
-## Basic Workflow
-
-A minimal workflow that publishes whenever a GitHub Release is created:
+A minimal workflow that publishes whenever a GitHub Release is published:
 
 ```yaml
+name: Publish to NPM
 on:
-  push:
-    tags: v*
+  release:
+    types: [published]
+
 jobs:
-  build:
+  npm-publish:
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -20,10 +20,9 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: "24"
-          registry-url: "https://registry.npmjs.org"
       - run: npm ci
       - run: npm test
-      - run: npm publish --provenance --ignore-scripts
+      - run: npm publish --ignore-scripts
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 ```
