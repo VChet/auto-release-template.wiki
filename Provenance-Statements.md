@@ -1,6 +1,7 @@
-Provenance statements provide verifiable information about how a package was built. You can read more about [provenance statements here][npm-provenance-link].
+Provenance statements provide verifiable information about how a package was built.  
+You can read more in the official NPM documentation: [Generating provenance statements][npm-provenance-link].
 
-Ready to use workflows:
+Ready-to-use workflow examples:
 
 ## NPM
 
