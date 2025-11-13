@@ -1,7 +1,7 @@
-This template focuses on semantic versioning and GitHub Releases.
-However, publishing to the NPM Registry can be integrated using the [npm-publish GitHub Action][npm-publish-action-link].
+Projects using this template often rely on GitHub Releases as the primary release source.  
+However, automated publishing to the NPM Registry can be integrated using the [npm-publish GitHub Action][npm-publish-action-link].
 
-A minimal workflow that publishes whenever a GitHub Release is published:
+A minimal workflow that publishes when a GitHub Release becomes public:
 
 ```yaml
 name: Publish to NPM
