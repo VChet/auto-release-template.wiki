@@ -11,12 +11,12 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@5
+      - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v4
         with:
           version: latest
           run_install: true
-      - uses: actions/setup-node@6
+      - uses: actions/setup-node@v6
         with:
           node-version: "24"
           cache: pnpm
