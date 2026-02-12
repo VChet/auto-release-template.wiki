@@ -1,9 +1,14 @@
 Provenance statements provide verifiable information about how a package was built.  
 You can read more in the official NPM documentation: [Generating provenance statements][npm-provenance-link].
 
-Ready-to-use workflow examples:
 
-## NPM
+***
+⚠️ Provenance generation requires the package to be public.
+***
+
+## Ready-to-use workflow examples
+
+### NPM
 
 ```diff
 name: Publish to NPM
@@ -24,13 +29,13 @@ jobs:
           node-version: "24"
       - run: npm ci
       - run: npm test
--     - run: npm publish --ignore-scripts
-+     - run: npm publish --ignore-scripts --provenance
+      - run: npm publish --ignore-scripts
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
++         NPM_CONFIG_PROVENANCE: true
 ```
 
-## PNPM
+### PNPM
 
 ```diff
 name: Publish to NPM
