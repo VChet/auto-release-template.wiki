@@ -27,4 +27,32 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 ```
 
+## Publishing to GitHub Packages
+
+```diff
+name: Publish to GitHub Packages
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
++     packages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - run: npm ci
+      - run: npm test
+      - run: npm publish --no-git-checks
+        env:
+-         NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
++         NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
 [npm-publish-action-link]: https://github.com/marketplace/actions/npm-publish
