@@ -23,7 +23,7 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
         with:
           node-version: "24"
@@ -50,15 +50,14 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@5
-      - uses: pnpm/action-setup@v4
-        with:
-          version: latest
-          run_install: true
+      - uses: actions/checkout@7
       - uses: actions/setup-node@6
         with:
           node-version: "24"
-          cache: pnpm
+      - uses: pnpm/action-setup@v6
+        with:
+          version: latest
+          run_install: true
       - run: pnpm run build
       - run: pnpm publish --no-git-checks
         env:
