@@ -12,15 +12,10 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v6
+      - uses: pnpm/setup@v2
         with:
-          node-version: "24"
-      - uses: pnpm/action-setup@v6
-        with:
-          version: latest
-          run_install: true
-      - run: pnpm run build
+          cache: true
+      - run: node --run build
+      - run: pnpm config set //npm.pkg.github.com/:_authToken "${{ secrets.NPM_TOKEN }}"
       - run: pnpm publish --no-git-checks
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 ```
