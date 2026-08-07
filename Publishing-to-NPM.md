@@ -23,8 +23,6 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm publish --ignore-scripts
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 ```
 
 ## Publishing to GitHub Packages
