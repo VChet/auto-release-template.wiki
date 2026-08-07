@@ -1,4 +1,4 @@
-Using `draft: true` when creating a GitHub Release ensures that automated publishing workflows run only after the release is manually reviewed and published.
+Setting `draft: true` creates GitHub Releases as drafts. This is useful when package publishing workflows are triggered by the `release.published` event, allowing you to review release notes before publishing.
 
 To enable this behavior, update the [release.yaml][release-yaml-link] workflow:
 
