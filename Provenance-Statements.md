@@ -24,7 +24,7 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: "24"
       - run: npm ci
@@ -51,17 +51,13 @@ jobs:
       id-token: write
     steps:
       - uses: actions/checkout@7
-      - uses: actions/setup-node@6
+      - uses: pnpm/setup@v2
         with:
-          node-version: "24"
-      - uses: pnpm/action-setup@v6
-        with:
-          version: latest
-          run_install: true
-      - run: pnpm run build
+          cache: true
+
+      - run: node --run build
       - run: pnpm publish --no-git-checks
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
 +         NPM_CONFIG_PROVENANCE: true
 ```
 
