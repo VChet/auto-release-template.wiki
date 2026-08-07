@@ -1,5 +1,5 @@
-- [Automated NPM publishing with `npm`][wiki-npm-link]
-- [Automated NPM publishing with `pnpm`][wiki-pnpm-link]
+- [Automated publishing with `npm`][wiki-npm-link]
+- [Automated publishing with `pnpm`][wiki-pnpm-link]
 - [Hooks & including files in builds][wiki-hooks-link]
 - [Draft Releases][wiki-draft-link]
 - [Provenance statements][wiki-provenance-link]
