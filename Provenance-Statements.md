@@ -54,7 +54,6 @@ jobs:
       - uses: pnpm/setup@v2
         with:
           cache: true
-
       - run: node --run build
       - run: pnpm publish --no-git-checks
         env:
