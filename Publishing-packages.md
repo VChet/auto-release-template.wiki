@@ -1,5 +1,3 @@
-# Publishing packages
-
 Projects using this template use GitHub Releases as the source of truth for releases. Package publishing can be added as a separate workflow triggered when a Release becomes public.
 
 ## Publishing to npm Registry
