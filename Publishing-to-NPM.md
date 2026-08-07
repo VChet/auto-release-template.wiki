@@ -40,8 +40,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+-     id-token: write
 +     packages: write
-      id-token: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
