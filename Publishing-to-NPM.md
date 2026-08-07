@@ -27,7 +27,7 @@ jobs:
 
 ## Publishing to GitHub Packages
 
-```diff
+```yaml
 name: Publish to GitHub Packages
 on:
   release:
@@ -38,8 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
--     id-token: write
-+     packages: write
+      packages: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -49,8 +48,7 @@ jobs:
       - run: npm test
       - run: npm publish --no-git-checks
         env:
--         NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-+         NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 ```
 
 [npm-publish-action-link]: https://github.com/marketplace/actions/npm-publish
