@@ -1,4 +1,8 @@
-Projects using this template often use GitHub Releases as the source of truth for releases. Package publishing can be added as a separate workflow triggered when a Release becomes public.
+# Publishing packages
+
+Projects using this template use GitHub Releases as the source of truth for releases. Package publishing can be added as a separate workflow triggered when a Release becomes public.
+
+## Publishing to npm Registry
 
 ```yaml
 name: Publish package
@@ -24,8 +28,9 @@ jobs:
       - run: npm publish --ignore-scripts
 ```
 
-## Using PNPM
+### Using pnpm
 
+Replace the setup and publish steps. `pnpm install` runs automatically when a `package.json` is present.
 
 ```diff
 -     - uses: actions/setup-node@v7
@@ -35,7 +40,7 @@ jobs:
 +       with:
 +         cache: true
 
--     - run: npm ci # pnpm install runs automatically
+-     - run: npm ci
 
 -     - run: npm test
 +     - run: pnpm test
@@ -43,3 +48,54 @@ jobs:
 -     - run: npm publish --ignore-scripts
 +     - run: pnpm publish --no-git-checks
 ```
+
+## Publishing to GitHub Packages
+
+Update the workflow as follows:
+
+```diff
+    permissions:
+      contents: read
+-     id-token: write
++     packages: write
+
+...
+
+      - run: npm publish --ignore-scripts
++       env:
++         NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+### Using pnpm
+
+With pnpm v11+, configure GitHub Packages authentication before publishing:
+
+```diff
++     - run: pnpm config set //npm.pkg.github.com/:_authToken "${{ secrets.GITHUB_TOKEN }}"
+      - run: pnpm publish --no-git-checks
+```
+
+## Provenance (npm Registry only)
+
+Provenance statements provide verifiable information about how a package was built.
+
+For more information, see [the official npm documentation][npm-provenance-link]…
+
+> [!WARNING]
+> Provenance generation requires the package to be public.
+
+```diff
+      - run: npm publish --ignore-scripts
++       env:
++         NPM_CONFIG_PROVENANCE: true
+```
+
+### Using pnpm
+
+```diff
+      - run: pnpm publish --no-git-checks
++       env:
++         NPM_CONFIG_PROVENANCE: true
+```
+
+[npm-provenance-link]: https://docs.npmjs.com/generating-provenance-statements
