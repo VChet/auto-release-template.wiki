@@ -5,5 +5,5 @@ Additional guides for extending the basic release workflow.
 - [Draft Releases][wiki-drafts] - create GitHub Releases as drafts and publish them manually after review.
 
 [wiki-publishing]: https://github.com/VChet/auto-release-template/wiki/Publishing-packages
-[wiki-hooks]: https://github.com/VChet/auto-release-template/wiki/Hooks-&-including-files-in-builds
+[wiki-hooks]: https://github.com/VChet/auto-release-template/wiki/Release-hooks
 [wiki-drafts]: https://github.com/VChet/auto-release-template/wiki/Draft-Releases
