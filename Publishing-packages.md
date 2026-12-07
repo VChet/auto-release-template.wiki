@@ -1,6 +1,9 @@
-Projects using this template use GitHub Releases as the source of truth for releases. Package publishing can be added as a separate workflow triggered when a Release becomes public.
+Projects using this template use GitHub Releases as the source of truth for releases. Package publishing is intentionally decoupled from release creation. A package is published only after its corresponding GitHub Release becomes public.
 
 ## Publishing to npm Registry
+
+Before using npm Trusted Publishing, configure GitHub Actions as a trusted publisher in your package settings on npmjs.com. 
+The repository, owner, and workflow filename must match the publishing workflow.
 
 ```yaml
 name: Publish package
