@@ -25,6 +25,9 @@ module.exports = {
 The `prerelease` hook runs before version bumping and changelog generation. If it exits with a non-zero status, the release process
 is aborted before creating the release commit and tag.
 
-Use `git add` to select generated files that should be included in the release commit. Generated files are not automatically cleaned up if a hook fails. Review the working tree before retrying the release.
+Use `git add` to select generated files that should be included in the release commit.
+
+> [!NOTE]
+> Generated files are not automatically cleaned up if a hook fails. Review the working tree before retrying the release.
 
 [More on lifecycle scripts](https://github.com/absolute-version/commit-and-tag-version#lifecycle-scripts)
