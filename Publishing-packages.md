@@ -2,7 +2,8 @@ Projects using this template use GitHub Releases as the source of truth for rele
 
 ## Publishing to npm Registry
 
-Before using npm Trusted Publishing, configure GitHub Actions as a trusted publisher in your package settings on npmjs.com. 
+> [!Note]
+> Before using npm Trusted Publishing, configure GitHub Actions as a trusted publisher in your package settings on npmjs.com. 
 The repository, owner, and workflow filename must match the publishing workflow.
 
 ```yaml
